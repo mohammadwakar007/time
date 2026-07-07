@@ -1,0 +1,140 @@
+/* --- GLOBAL RESET & LAYOUT --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body {
+    height: 100%;
+    width: 100%;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+}
+.wrapper {
+    background-image: url('premium_photo-1661914399349-feb0d755c411.avif');
+    height: 100%;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Transitions for Hover Smoothness */
+.wrapper, .nav, .cart, .card, .panal, .home h1, .panal div, .task-card {
+    transition: all 0.4s ease; 
+}
+
+/* Hover Dark Mode Rules */
+.wrapper.dark-mode {
+    background-color: rgba(0, 0, 0, 0.75); 
+    background-blend-mode: multiply;       
+}
+.wrapper.dark-mode .home h1 { color: #00ffcc; }
+
+/* Hide Rule to switch pages */
+.hide {
+    display: none !important;
+}
+
+/* --- NAVIGATION HEADER --- */
+.nav {
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+}
+.home { display: flex; gap: 30px; }
+.home h1 { font-size: 20px; color: whitesmoke; cursor: pointer; }
+.search-box { display: flex; gap: 8px; }
+.search-box input {
+    padding: 6px 15px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(5px); color: white; outline: none;
+}
+.search-box button {
+    padding: 6px 14px; border-radius: 50%; border: none; background: #00ffcc; color: #111; cursor: pointer; display: flex; align-items: center;
+}
+
+/* --- MAIN CONTAINER FLEX & PERFECT CENTER --- */
+.cart {
+    height: calc(100% - 60px);
+    display: flex;
+    align-items: center;          
+    justify-content: space-between; 
+    padding: 0 80px;              
+}
+
+/* --- GLASSMORPHISM CORE CARD LOOK --- */
+.card, .task-manager-container, .schedule-container, .quote-container, .timer-container {
+    background-color: rgba(255, 255, 255, 0.08); 
+    backdrop-filter: blur(12px);                  
+    border: 1px solid rgba(255, 255, 255, 0.15);  
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);   
+    color: white;
+    border-radius: 16px;
+    padding: 30px;
+    margin: auto 0;               
+    display: flex;
+    flex-direction: column;       
+    justify-content: center;      
+}
+
+/* Page 1: Weather alignment */
+.card { width: 520px; flex-direction: row; justify-content: space-between; align-items: center; }
+.clock-section h2 { font-size: 36px; margin: 5px 0; font-weight: bold; }
+.clock-section p { font-size: 14px; opacity: 0.8; }
+.weather-section { text-align: right; }
+.weather-section h3 { font-size: 40px; }
+.weather-details { margin-top: 10px; font-size: 13px; opacity: 0.7; }
+
+/* Page 2: Task List Alignment */
+.task-manager-container { width: 850px; height: 450px; align-items: center; }
+.task-layout { display: flex; gap: 40px; width: 100%; height: 100%; align-items: center; }
+.task-form { width: 40%; display: flex; flex-direction: column; gap: 12px; }
+.task-form h2 { font-size: 18px; }
+.task-form input, .task-form textarea {
+    padding: 8px; background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 6px; color: white; outline: none;
+}
+.important-label { font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+.task-form button { padding: 10px; background: #00ffcc; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; color: #111; }
+.task-list-display { width: 60%; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; height: 100%; padding-right: 5px; }
+.task-card { background: rgba(255, 255, 255, 0.05); padding: 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1); }
+.task-header { display: flex; justify-content: space-between; align-items: center; }
+.task-header h3 { font-size: 15px; color: #00ffcc; }
+.delete-btn { background: none; border: none; color: white; font-size: 18px; cursor: pointer; }
+.task-card p { font-size: 12px; margin: 6px 0; opacity: 0.8; }
+.complete-btn { padding: 4px 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; color: white; font-size: 11px; cursor: pointer; }
+
+/* Page 3: Schedule Alignment */
+.schedule-container { width: 850px; align-items: center; }
+.schedule-container h2 { font-size: 20px; margin-bottom: 15px; }
+.schedule-grid { display: flex; gap: 20px; width: 100%; justify-content: center; }
+.schedule-column { width: 50%; display: flex; flex-direction: column; gap: 8px; }
+.time-slot { display: flex; background: rgba(0,0,0,0.2); border-radius: 6px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); align-items: center; }
+.time-slot span { background: rgba(255,255,255,0.1); padding: 6px 10px; font-size: 11px; width: 90px; text-align: center; }
+.time-slot p { padding-left: 15px; font-size: 12px; cursor: pointer; width: 100%; height: 100%; display: flex; align-items: center; }
+
+/* Page 4: Quotes Alignment */
+.quote-container { width: 620px; text-align: center; }
+.quote-card { display: flex; flex-direction: column; gap: 15px; }
+.quote-tag { font-size: 11px; background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 20px; align-self: center; }
+.quote-card h2 { font-size: 18px; font-style: italic; line-height: 1.4; font-weight: normal; }
+.quote-card p { font-size: 13px; text-align: right; color: #00ffcc; }
+
+/* Page 5: Timer Alignment */
+.timer-container { width: 420px; align-items: center; }
+.timer-container h1 { font-size: 22px; }
+.session-tag { font-size: 11px; opacity: 0.6; text-transform: uppercase; margin-bottom: 15px; }
+#timerDisplay { font-size: 64px; font-weight: bold; margin: 10px 0; }
+.timer-buttons { display: flex; gap: 10px; }
+.timer-buttons button { padding: 8px 18px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; background: rgba(255,255,255,0.15); color: white; }
+.timer-buttons button:hover { background: white; color: #111; }
+
+/* --- RIGHT SIDE PANEL & HOVER VIDEO CLIP --- */
+.panal { height: 320px; width: 70px; display: flex; flex-direction: column; justify-content: space-around; align-items: center; position: relative; }
+.panal div { height: 50px; width: 50px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; overflow: hidden; }
+.panal div svg { z-index: 2; transition: opacity 0.3s ease; }
+.panal div video { position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; object-fit: cover; transform: translate(-50%, -50%); opacity: 0; pointer-events: none; transition: opacity 0.3s ease; border-radius: 50%; z-index: 1; }
+
+.panal div:hover svg, .panal div.active-icon svg { opacity: 0; }
+.panal div:hover video, .panal div.active-icon video { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+.panal div:hover, .panal div.active-icon { border-color: #00ffcc; box-shadow: 0 0 12px rgba(0, 255, 204, 0.3); }

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Productivity Dashboard</title>
+    <!-- CSS File Link -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="wrapper">
+    <!-- TOP NAVIGATION BAR -->
+    <div class="nav">
+        <div class="home"> 
+            <h1>home</h1>
+            <div></div>
+        </div>
+
+      
+
+        <div class="git"><i class="ri-github-fill"></i></div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <div class="cart">
+        
+        <!-- PAGE 1: WEATHER & LIVE CLOCK CARD -->
+        <div class="card" id="weatherPage">
+            <div class="clock-section">
+                <p id="live-date">Loading Date...</p>
+                <h2 id="live-time">00:00:00 AM</h2>
+                <span id="location-text">Lucknow (IN)</span>
+            </div> 
+            <div class="weather-section">
+                <h3 id="temp-text">--°C</h3>
+                <p id="weather-desc">Fetching weather...</p>
+                <div class="weather-details">
+                    <p>Humidity: --%</p>
+                    <p>Wind: -- km/h</p>
+                </div>
+            </div> 
+        </div>
+
+        <!-- PAGE 2: PERSONALISED TASK LIST (Todo App) -->
+        <div class="task-manager-container hide" id="taskPage">
+            <div class="task-layout">
+                <div class="task-form">
+                    <h2>Your Personalised task List</h2>
+                    <input type="text" id="taskTitleInput" placeholder="Enter Task">
+                    <textarea id="taskDetailsInput" placeholder="Enter Details" rows="4"></textarea>
+                    <label class="important-label">
+                        <input type="checkbox" id="importantCheck"> Marks as important!
+                    </label>
+                    <button id="addTaskBtn">Add Task</button>
+                </div>
+                <div class="task-list-display" id="taskListContainer">
+                    <div class="task-card">
+                        <div class="task-header">
+                            <h3>taskk 111</h3>
+                            <button class="delete-btn">×</button>
+                        </div>
+                        <p>Sample Details</p>
+                        <button class="complete-btn">Mark as Completed</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: DAILY SCHEDULE TRACKER -->
+        <div class="schedule-container hide" id="schedulePage">
+            <h2>Plan your Day to be more Productivity</h2>
+            <div class="schedule-grid">
+                <div class="schedule-column">
+                    <div class="time-slot"><span>6:00 - 7:00</span><p class="editable-text">dsa</p></div>
+                    <div class="time-slot"><span>8:00 - 9:00</span><p class="editable-text">---</p></div>
+                    <div class="time-slot"><span>10:00 - 11:00</span><p class="editable-text">---</p></div>
+                    <div class="time-slot"><span>12:00 - 13:00</span><p class="editable-text">---</p></div>
+                    <div class="time-slot"><span>14:00 - 15:00</span><p class="editable-text">---</p></div>
+                    <div class="time-slot"><span>16:00 - 17:00</span><p class="editable-text">---</p></div>
+                    <div class="time-slot"><span>18:00 - 19:00</span><p class="editable-text">---</p></div>
+                    <div class="time-slot"><span>20:00 - 21:00</span><p class="editable-text">---</p></div>
+                    <div class="time-slot"><span>22:00 - 23:00</span><p class="editable-text">---</p></div>
+                </div>
+                <div class="schedule-column">
+                    <div class="time-slot"><span>7:00 - 8:00</span><p class="editable-text">---</p></div>
+                    <div class="time-slot"><span>9:00 - 10:00</span><p class="editable-text">---</p></div>
+                    <div class="time-slot"><span>11:00 - 12:00</span><p class="editable-text">---</p></div>
+                    <div class="time-slot"><span>13:00 - 14:00</span><p class="editable-text">---</p></div>
+                    <div class="time-slot"><span>15:00 - 16:00</span><p class="editable-text">---</p></div>
+                    <div class="time-slot"><span>17:00 - 18:00</span><p class="editable-text">---</p></div>
+                    <div class="time-slot"><span>19:00 - 20:00</span><p class="editable-text">---</p></div>
+                    <div class="time-slot"><span>21:00 - 22:00</span><p class="editable-text">---</p></div>
+                    <div class="time-slot"><span>23:00 - 24:00</span><p class="editable-text">---</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: QUOTE OF THE DAY -->
+        <div class="quote-container hide" id="quotePage">
+            <div class="quote-card">
+                <span class="quote-tag">Quote of the Day</span>
+                <h2 id="quoteText">"All My Life Through, The New Sights Of Nature Made Me Rejoice Like A Child."</h2>
+                <p id="quoteAuthor">— Marie Curie</p>
+            </div>
+        </div>
+
+        <!-- PAGE 5: POMODORO COUNTDOWN TIMER -->
+        <div class="timer-container hide" id="timerPage">
+            <h1>Study with me!</h1>
+            <div class="session-tag">work session</div>
+            <h2 id="timerDisplay">25:00</h2>
+            <div class="timer-buttons">
+                <button id="startBtn">Start</button>
+                <button id="pauseBtn">Pause</button>
+                <button id="resetBtn">Reset</button>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE NAVIGATION PANEL (4 गोल बटन, Hover Videos के साथ) -->
+        <div class="panal">
+            <!-- 1. Task List Button -->
+            <div id="btnPage2">
+                <video src="https://mixkit.co" loop muted playsinline></video>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </div> 
+            
+            <!-- 2. Schedule Button -->
+            <div id="btnPage3">
+                <video src="https://mixkit.co" loop muted playsinline></video>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C17.52 22 22 17.52 22 12S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10zm1-14a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm-5 4a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm1 5a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"></path></svg>
+            </div>   
+            
+            <!-- 3. Quote Button -->
+            <div id="btnPage4">
+                <video src="https://mixkit.co" loop muted playsinline></video>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+            </div>   
+            
+            <!-- 4. Pomodoro Timer Button -->
+            <div id="btnPage5">
+                <video src="https://mixkit.co" loop muted playsinline></video>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            </div> 
+        </div>
+
+    </div>
+</div>
+
+    <script src="index.js"></script>
+</body>
+</html>
